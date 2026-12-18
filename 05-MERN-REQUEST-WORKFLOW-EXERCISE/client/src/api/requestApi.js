@@ -1,0 +1,11 @@
+import api from "./axiosClient";
+
+export const createRequest = (data) => api.post("/requests", data);
+export const getMyRequests = () => api.get("/requests/my");
+export const getAllRequests = () => api.get("/requests");
+export const getRequest = (id) => api.get(`/requests/${id}`);
+export const updateRequest = (id, data) => api.patch(`/requests/${id}`, data);
+export const submitRequest = (id) => api.patch(`/requests/${id}/submit`);
+export const discardRequest = (id) => api.delete(`/requests/${id}`);
+export const cancelRequest = (id) => api.patch(`/requests/${id}/cancel`);
+export const decideRequest = (id, data) => api.patch(`/requests/${id}/status`, data);
