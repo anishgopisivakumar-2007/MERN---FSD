@@ -1,4 +1,10 @@
 const mongoose = require("mongoose");
+const {
+    getAllUsers,
+    getUserById,
+    updateUser,
+    deleteUser
+} = require("../service/userServices");
 const safeUser = (user) => ({
     _id: user._id,
     name: user.name,
@@ -8,12 +14,6 @@ const safeUser = (user) => ({
     createdAt: user.createdAt,
     updatedAt: user.updatedAt
 });
-const {
-    getAllUsers,
-    getUserById,
-    updateUser,
-    deleteUser
-} = require("../service/userServices");
 const getUsers = async (req, res, next) => {
     try {
         const users = await getAllUsers();
@@ -21,7 +21,7 @@ const getUsers = async (req, res, next) => {
             success: true,
             message: "Users fetched successfully",
             count: users.length,
-            data: safeUser(user)
+            data: users.map(safeUser)
         });
     } catch (error) {
         next(error);
@@ -55,7 +55,7 @@ const getUser = async (req, res, next) => {
 const updateUserDetails = async (req, res, next) => {
     try {
         const { id } = req.params;
-        const updateData = req.body;
+        const updateData = req.body || {};
         if (!mongoose.Types.ObjectId.isValid(id)) {
             return res.status(400).json({
                 success: false,
@@ -95,7 +95,7 @@ const updateUserDetails = async (req, res, next) => {
         res.status(200).json({
             success: true,
             message: "User updated successfully",
-            data: user
+            data: safeUser(user)
         });
     } catch (error) {
         next(error);
