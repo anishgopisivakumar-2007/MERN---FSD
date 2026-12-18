@@ -1,0 +1,28 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #222;
+}
+.container {
+  max-width: 420px;
+  margin: 50px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 8px;
+}
+input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 15px;
+  box-sizing: border-box;
+}
+button {
+  padding: 10px 18px;
+  margin: 8px 8px 8px 0;
+  cursor: pointer;
+}
+.error {
+  color: red;
+}
