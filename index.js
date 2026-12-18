@@ -10,7 +10,7 @@ app.get("/health", (req, res) => {
         message: "Server is running"
     });
 });
-const userRoute = require("./routes/userroute");
+const userRoute = require("./routes/userRoute");
 app.use("/api/users", userRoute);
 app.use((req, res) => {
     res.status(404).json({

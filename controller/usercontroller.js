@@ -1,4 +1,4 @@
-const userServices = require("../service/userServices");
+const userServices = require("../services/userServices");
 const mongoose = require("mongoose");
 const validateId = (id) => {
     return mongoose.isObjectIdOrHexString(id);

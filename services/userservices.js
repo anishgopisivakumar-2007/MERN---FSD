@@ -1,4 +1,4 @@
-const User = require("../model/userschema");
+const User = require("../models/userSchema");
 const bcrypt = require("bcryptjs");
 const validatePassword = password => {
     const errors = [];
